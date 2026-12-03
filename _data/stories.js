@@ -175,13 +175,17 @@ async function getAllStories() {
 											}
 										}
 									}
-									endPromos {
+									endPromos (
+				            publicationState: ${ fetchStatus },
+									) {
 										text
 										story {
 											${linkedStoryData}
 										}
 									}
-									audio {
+									audio (
+				            publicationState: ${ fetchStatus },
+									) {
 										id
 										highlight
 										note
@@ -192,13 +196,17 @@ async function getAllStories() {
 											${linkedStoryData}
 										}
 									}
-									bookPromos {
+									bookPromos (
+				            publicationState: ${ fetchStatus },
+									) {
 										text
 										story {
 											${linkedStoryDataWithImage}
 										}
 									}
-									sequence {
+									sequence (
+				            publicationState: ${ fetchStatus },
+									) {
 										data {
 											id
 											attributes {
@@ -410,6 +418,7 @@ async function getAllStories() {
 		console.log(atts.title);
 
 		// Add anchors
+		// GENERICISE
 		const cleanedBody = atts.body.replace(/ data-.*?=".*?"/gmi, "").replace(/fx-(\d)/gmi, "fx$1");
 		const anchoredBody = cleanedBody.replace(/(<h[56])>(.*?)(<\/h[56]>)/gmi, (full, openingTag, headline, closingTag) => `<hr>${ openingTag } id="${ slugifyStringMaltese(headline) }">${ headline }${ closingTag }`)
 		const booksMentioned = !!atts.booksMentioned.data.length && processBooksMentioned(atts.booksMentioned.data, atts.prominentMentions);
