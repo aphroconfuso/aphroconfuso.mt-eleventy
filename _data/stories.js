@@ -175,17 +175,13 @@ async function getAllStories() {
 											}
 										}
 									}
-									endPromos (
-				            publicationState: ${ fetchStatus },
-									) {
+									endPromos {
 										text
 										story {
 											${linkedStoryData}
 										}
 									}
-									audio (
-				            publicationState: ${ fetchStatus },
-									) {
+									audio {
 										id
 										highlight
 										note
@@ -196,17 +192,13 @@ async function getAllStories() {
 											${linkedStoryData}
 										}
 									}
-									bookPromos (
-				            publicationState: ${ fetchStatus },
-									) {
+									bookPromos {
 										text
 										story {
 											${linkedStoryDataWithImage}
 										}
 									}
-									sequence (
-				            publicationState: ${ fetchStatus },
-									) {
+									sequence {
 										data {
 											id
 											attributes {
