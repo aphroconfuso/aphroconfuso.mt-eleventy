@@ -7,7 +7,7 @@ permalink: /cookies/index.html
 {% extends 'layouts/base.njk' %}
 
 {% block head %}
-	<title>{{ cookies.title }} · Aphroconfuso</title>
+	<title>{{ generics['cookies'].title }} · Aphroconfuso</title>
 	<meta content="{{ metadata.description }}" name="description">
 	<meta property="og:image" content="{{ metadata.settings.imagesUrl }}{{ metadata.settings.socialImage }}">
 {% endblock %}
@@ -16,13 +16,13 @@ permalink: /cookies/index.html
 	<article class="generic">
 		<header>
 			<ul><li class="header-label">&nbsp;</li></ul>
-			<h1>{{ cookies.title }}</h1>
+			<h1>{{ generics['cookies'].title }}</h1>
 			<h2>&nbsp;</h2>
 		</header>
 		<div class="container-generic">
 			<section id="grid-body">
 				<div class="generic-body-text">
-					{{ cookies.body | safe }}
+					{{ generics['cookies'].body | safe }}
 					<p id="optInOutWrapper">
 						<input type="checkbox" id="optInOut" />
 						<label for="optInOut">&nbsp;</label>
