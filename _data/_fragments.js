@@ -19,6 +19,7 @@ const personData = `data {
 }`;
 
 const linkedStoriesAttributes = `
+	publishedAt
 	authorsType
 	dateTimePublication
 	description
@@ -75,7 +76,7 @@ const linkedStoryData = `
 	data {
 		id
 		attributes {
-			${linkedStoriesAttributes}
+		${linkedStoriesAttributes}
 		}
 	}
 `;

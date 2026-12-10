@@ -565,6 +565,9 @@ article {
 	.text {
 		color: var(--paper);
 		font-size: $font-size-furniture;
-		margin-top: $body-margin-half;
+		margin: $body-margin-half 0;
+		&:last-of-type {
+			margin-bottom: 0;
+		}
 	}
 }

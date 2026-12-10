@@ -2,7 +2,7 @@
 pagination:
   addAllPagesToCollections: true
   alias: manualpage
-  data: manualpages
+  data: manualPages
   size: 1
 permalink: /{{ manualpage.slug }}/index.html
 ---
@@ -10,7 +10,7 @@ permalink: /{{ manualpage.slug }}/index.html
 {% extends 'layouts/base.njk' %}
 
 {% block head %}
-	<title>{{ manualpage.title }} · Il-Manwal tal-Editorija u l-Produzzjoni · Aphroconfuso</title>
+	<title>{{ manualpage.number }} {{ manualpage.title }} · Il-Manwal tal-Editorija u l-Produzzjoni · Aphroconfuso</title>
 	<meta content="{{ metadata.description }}" name="description">
 	<meta property="og:image" content="{{ metadata.settings.imagesUrl }}{{ metadata.settings.socialImage }}">
 {% endblock %}
@@ -23,7 +23,7 @@ permalink: /{{ manualpage.slug }}/index.html
 					<a href="/manwal/">Manwal</a>
 				</li>
 			</ul>
-			<h1>{{ manualpage.title }}</h1>
+			<h1><span class="section-number">{{ manualpage.number }}</span>{{ manualpage.title }}</h1>
 			<h2>&nbsp;</h2>
 		</header>
 		<div class="container-generic contributor">
@@ -36,11 +36,23 @@ permalink: /{{ manualpage.slug }}/index.html
 				{% include "_menu_manual.njk" %}
 			</section>
 			<section id="grid-max-panel-left-bottom" data-pagefind-ignore>
+				<aside id="publication-history">
+					<p>Din <l-m>il-paġna</l-m> ġiet aġġornata l-aħħar <l-m>fit-2</l-m> ta’ Novembru 2026, f’dan <l-m>il-ġurnal</l-m>.</p>
+				</aside>
 				{% include "_manual_sponsors.njk" %}
+			</section>
+			<section id="grid-max-panel-right-top" data-pagefind-ignore>
+				<aside id="pade-menu">
+					<ul>
+						{% for header in  manualpage.h6 %}
+							<li><a href="#{{ header | slugifyMaltese }}">{{ header | prettifyMaltese | safe }}</a></li>
+						{% endfor %}
+					</ul>
+				</aside>
 			</section>
 		</div>
 	</article>
 	<script>
-		reportingTitle = "{{ manualpage.title }}";
+		reportingTitle = "{{ manualpage.number }} {{ manualpage.title }}";
 	</script>
 {% endblock %}

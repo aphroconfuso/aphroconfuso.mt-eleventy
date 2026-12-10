@@ -17,6 +17,7 @@
 
 @media all and (min-width: $mobile-breakpoint-plusone) {
 	.container,
+	.container-generic,
 	.promos-container {
 		gap: $body-margin ($body-margin-double);
 		margin: $body-margin auto 0;
@@ -107,7 +108,6 @@
 			"grid-max-panel-left-bottom grid-max-body grid-max-panel-right-bottom"
 			"grid-bottom-full grid-bottom-full grid-bottom-full";
 	}
-
 	.container-generic {
 		margin-top: $body-margin;
 		max-width: var(--max-width);

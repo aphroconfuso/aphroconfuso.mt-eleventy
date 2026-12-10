@@ -181,22 +181,22 @@ aside.promo-aside {
 }
 
 .audio-promo:hover h2::before {
-	opacity: 0.7;
-	transition: cubic-bezier(0.47, 0, 0.745, 0.715) 1s;
+	opacity: 0.85;
+	transition: opacity cubic-bezier(0.47, 0, 0.745, 0.715) 300ms;
 }
 
 .section-number {
 	display: inline-block;
 	font-variant-numeric: tabular-nums;
-	margin-left: -20px;
+	// margin-left: -20px;
 	padding-right: 5px;
 	text-align: right;
 	width: 20px;
 }
 
 h1 .section-number {
-	color: $lightest-brown;
+	color: $lighterer-brown;
 	margin-left: -40px;
-	padding-right: 10px;
+	padding-right: 5px;
 	width: 40px;
 }

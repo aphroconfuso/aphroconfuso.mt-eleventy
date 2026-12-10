@@ -8,6 +8,7 @@
 		"debug": "DEBUG=Eleventy* npx @11ty/eleventy",
 		"debugstart": "DEBUG=Eleventy* npx @11ty/eleventy --serve --quiet",
 		"dev": "NODE_ENV=development npx @11ty/eleventy --serve --quiet --incremental --ignore-initial",
+		"deinit": "NODE_ENV=development npx @11ty/eleventy --serve --quiet --incremental",
 		"fast": "BUILDADMIN=False NODE_ENV=development npx @11ty/eleventy --serve --quiet --incremental --ignore-initial",
 		"interface": "node server.js",
 		"start": "npx @11ty/eleventy --serve --quiet --incremental",
@@ -20,9 +21,9 @@
 		"url": "git://github.com/11ty/eleventy-base-blog.git"
 	},
 	"author": {
-		"name": "Zach Leatherman",
-		"email": "zachleatherman@gmail.com",
-		"url": "https://zachleat.com/"
+		"name": "Aphroconfuso",
+		"email": "dev@aphroconfuso.mt",
+		"url": "https://aphroconfuso.mt/"
 	},
 	"license": "MIT",
 	"engines": {

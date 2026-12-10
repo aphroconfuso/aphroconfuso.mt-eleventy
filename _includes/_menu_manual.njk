@@ -1,27 +1,38 @@
-<section class="generic-menu">
+<section class="generic-menu manual-menu">
 	<ul>
 		{% if '/manwal/' == page.url %}
-			<li class="active">Introduzzjoni</li>
+			<li class="active"><span class="section-number">&nbsp;</span>Introduzzjoni</li>
 		{% else %}
 			<li>
-				<a href="/manwal/">Introduzzjoni</a>
+				<span class="section-number">&nbsp;</span><a href="/manwal/">Introduzzjoni</a>
 			</li>
 		{% endif %}
-		{% for item in manualpages %}
-			{% if '/' + item.slug + '/' == page.url %}
-				<li class="active">{{ item.title }}</li>
+		{% for section in manualindexitems %}
+			{% if '/' + section.sectionindex.slug + '/' == page.url %}
+				<li class="active"><span class="section-number">{{ section.sectionindex.number }}</span>{{ section.sectionindex.title }}
+			{% else %}
+				<li><a href="/{{ section.sectionindex.slug }}/"><span class="section-number">{{ section.sectionindex.number }}</span>{{ section.sectionindex.title }}</a>
+			{% endif %}
+
+				<ul>
+					{% for item in section.manualpages %}
+						{% if '/' + item.slug + '/' == page.url %}
+							<li class="active"><span class="section-number">{{ section.sectionindex.number }}</span>{{ item.title }}</li>
+						{% else %}
+							<li>
+								<a href="/{{ item.slug }}/"><span class="section-number">{{ section.sectionindex.number }}</span>{{ item.title }}</a>
+							</li>
+						{% endif %}
+					{% endfor %}
+				</ul>
+			</li>
+		{% endfor %}
+			{% if '/manwal-varjanti/' == page.url %}
+				<li class="active"><span class="section-number">&nbsp;</span>Varjanti</li>
 			{% else %}
 				<li>
-					<a href="/{{ item.slug }}/">{{ item.title }}</a>
+					<span class="section-number">&nbsp;</span><a href="/manwal-varjanti/">Varjanti</a>
 				</li>
-			{% endif %}
-		{% endfor %}
-		{% if '/manwal-varjanti/' == page.url %}
-			<li class="active">Varjanti</li>
-		{% else %}
-			<li>
-				<a href="/manwal-varjanti/">Varjanti</a>
-			</li>
 		{% endif %}
 	</ul>
 </section>
