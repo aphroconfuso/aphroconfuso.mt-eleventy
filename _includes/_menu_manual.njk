@@ -13,7 +13,6 @@
 			{% else %}
 				<li><a href="/{{ section.sectionindex.slug }}/"><span class="section-number">{{ section.sectionindex.number }}</span>{{ section.sectionindex.title }}</a>
 			{% endif %}
-
 				<ul>
 					{% for item in section.manualpages %}
 						{% if '/' + item.slug + '/' == page.url %}
